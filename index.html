@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>V4 高端顧問成交版｜雙軌制財富傳承與稅務規劃系統</title>
+  <style>
+    :root{
+      --bg:#f4efe6;
+      --paper:#fffdf7;
+      --card:#ffffff;
+      --ink:#1e293b;
+      --muted:#64748b;
+      --navy:#18324d;
+      --navy2:#0f2238;
+      --teal:#0f766e;
+      --teal2:#2a9d8f;
+      --gold:#b88938;
+      --gold2:#e7c070;
+      --orange:#d97706;
+      --red:#b91c1c;
+      --green:#15803d;
+      --blue:#2563eb;
+      --line:#e7dccb;
+      --soft:#fbf6ed;
+      --soft2:#eef8f5;
+      --shadow:0 18px 46px rgba(15,34,56,.12);
+      --shadow2:0 8px 24px rgba(15,34,56,.07);
+      --radius:24px;
+      --a4w:794px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+      background:
+        radial-gradient(circle at 3% 0%, rgba(231,192,112,.34), transparent 28%),
+        radial-gradient(circle at 95% 8%, rgba(42,157,143,.18), transparent 28%),
+        linear-gradient(135deg,#fbf8f1,#f4efe6 46%,#edf6f4);
+    }
+    button,input,select,textarea{font-family:inherit}
+    .layout{
+      display:grid;
+      grid-template-columns:288px 1fr;
+      min-height:100vh;
+    }
+    aside{
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+      padding:26px 20px;
+      color:white;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(231,192,112,.25), transparent 25%),
+        linear-gradient(180deg,var(--navy2),var(--navy) 60%,#164e63);
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;margin-bottom:22px;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:20px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:var(--navy2);font-weight:1000;font-size:26px;
+      box-shadow:0 16px 34px rgba(0,0,0,.24);
+      flex:0 0 auto;
+    }
+    .brand h1{font-size:18px;line-height:1.32;margin:0}
+    .brand span{font-size:12px;color:#cde7e3;display:block;margin-top:4px}
+    .side-card{
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:15px;
+      margin-bottom:18px;
+    }
+    .side-card b{display:block;font-size:14px;margin-bottom:4px}
+    .side-card p{margin:0;color:#d7e6e4;font-size:12px;line-height:1.6}
+    .advisor-line{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .ghost-mini{
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(255,255,255,.1);
+      color:white;border-radius:999px;
+      padding:7px 10px;font-weight:900;font-size:12px;cursor:pointer;
+      flex:0 0 auto;
+    }
+    .nav-title{
+      font-size:12px;color:#b8d9d3;font-weight:900;letter-spacing:.08em;
+      margin:18px 4px 8px;
+    }
+    .nav button{
+      width:100%;
+      display:flex;align-items:center;gap:11px;
+      background:transparent;color:#eaf4f2;border:0;border-radius:17px;
+      padding:13px 12px;margin:4px 0;
+      cursor:pointer;text-align:left;font-size:14px;font-weight:900;
+      transition:.18s;
+    }
+    .nav button:hover,.nav button.active{
+      background:rgba(255,255,255,.14);
+      transform:translateX(4px);
+    }
+    .nav i{
+      width:32px;height:32px;border-radius:12px;
+      display:grid;place-items:center;font-style:normal;
+      color:#ffe3a0;background:rgba(231,192,112,.22);
+    }
+    .side-actions{display:grid;gap:9px;margin-top:18px}
+    .side-actions button,.file-label{
+      width:100%;
+      border:0;border-radius:16px;
+      padding:12px 13px;
+      font-weight:900;cursor:pointer;
+      background:white;color:var(--navy);
+      text-align:center;font-size:13px;
+    }
+    .file-label{display:block;position:relative;overflow:hidden}
+    .file-label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .side-actions .gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#132033}
+    main{
+      padding:28px;
+      max-width:1480px;
+      width:100%;
+      margin:0 auto;
+    }
+    .topbar{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+      margin-bottom:18px;
+    }
+    .kicker{font-size:12px;color:var(--gold);font-weight:1000;letter-spacing:.1em}
+    .topbar h2{margin:6px 0 6px;font-size:32px;color:var(--navy2);letter-spacing:-.03em}
+    .topbar p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:780px}
+    .top-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border:0;border-radius:999px;
+      padding:12px 17px;
+      color:white;background:linear-gradient(135deg,var(--navy),#315777);
+      font-weight:1000;cursor:pointer;box-shadow:0 10px 24px rgba(24,50,77,.16);
+      white-space:nowrap;
+    }
+    .btn.secondary{background:white;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+    .hero{
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,253,247,.88)),
+        radial-gradient(circle at 88% 15%, rgba(231,192,112,.26), transparent 28%),
+        radial-gradient(circle at 12% 90%, rgba(42,157,143,.15), transparent 24%);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero h3{font-size:26px;margin:0 0 12px;color:var(--navy2)}
+    .hero p{margin:0;color:#475569;line-height:1.75}
+    .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .chip{
+      padding:8px 12px;border-radius:999px;
+      background:#fff4d8;border:1px solid #ecd49d;
+      color:#7a551e;font-size:13px;font-weight:1000;
+    }
+    .case-score{
+      background:linear-gradient(135deg,var(--navy2),var(--navy) 58%,#155e75);
+      border-radius:26px;
+      padding:21px;color:white;box-shadow:0 18px 45px rgba(24,50,77,.26);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .score-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .score-top small{color:#cbe5e1;line-height:1.55}
+    .score{font-size:42px;font-weight:1000;letter-spacing:-.04em;margin:10px 0}
+    .risk-pill{display:inline-block;padding:8px 11px;border-radius:999px;background:rgba(231,192,112,.16);color:#ffe0a0;font-weight:1000;font-size:12px}
+    .progress{height:12px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-top:14px}
+    .progress i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--teal2));transition:.25s}
+    .workflow{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px;
+    }
+    .flow-step{
+      background:rgba(255,255,255,.8);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:14px;
+      box-shadow:var(--shadow2);
+      cursor:pointer;
+      transition:.18s;
+    }
+    .flow-step:hover{transform:translateY(-3px)}
+    .flow-step.active{border-color:var(--gold);background:#fff8e9}
+    .flow-step b{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}
+    .flow-step span{font-size:12px;color:var(--muted);line-height:1.45}
+    .kpi-grid{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;
+    }
+    .kpi{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:17px;
+      box-shadow:var(--shadow2);
+    }
+    .kpi label{font-size:12px;color:var(--muted);font-weight:900}
+    .kpi strong{display:block;font-size:22px;margin:7px 0 4px;color:var(--navy2);word-break:break-all}
+    .kpi span{font-size:12px;color:#8792a1}
+    .panel{display:none;animation:fade .22s ease}
+    .panel.active{display:block}
+    @keyframes fade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow2);
+      margin-bottom:18px;
+    }
+    .card h3{margin:0 0 13px;color:var(--navy2);font-size:19px;display:flex;align-items:center;gap:9px}
+    .card h3 em{
+      font-style:normal;
+      width:30px;height:30px;border-radius:12px;display:grid;place-items:center;
+      background:#fff0ca;color:#7a551e;font-size:14px;
+    }
+    .hint{font-size:13px;color:var(--muted);line-height:1.7;margin:-5px 0 14px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{margin-bottom:12px}
+    .field label{display:block;margin-bottom:6px;color:#475569;font-weight:1000;font-size:13px}
+    .field small{display:block;color:#94a3b8;font-size:12px;margin-top:5px;line-height:1.4}
+    input,select,textarea{
+      width:100%;
+      border:1px solid #ded4c4;
+      background:#fffaf2;
+      border-radius:15px;
+      padding:12px 12px;
+      color:var(--ink);
+      font-size:15px;
+      outline:none;
+      transition:.16s;
+    }
+    textarea{min-height:122px;resize:vertical;line-height:1.7}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--gold);
+      box-shadow:0 0 0 4px rgba(184,137,56,.14);
+      background:white;
+    }
+    input[readonly]{background:#f4efe6;color:var(--navy);font-weight:900}
+    .money{font-variant-numeric:tabular-nums;text-align:right}
+    .summary{display:grid;gap:10px}
+    .row{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;
+      padding:13px 14px;border-radius:16px;
+      background:#fbf6ed;border:1px solid var(--line);
+    }
+    .row b{color:var(--navy);font-size:14px}
+    .row strong{font-size:18px;text-align:right;word-break:break-all}
+    .red{color:var(--red)!important}.green{color:var(--green)!important}.goldtxt{color:var(--orange)!important}.blue{color:var(--blue)!important}
+    .asset-tabs{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+      padding:7px;border-radius:999px;background:#ece4d8;margin-bottom:16px;
+    }
+    .asset-tabs button{
+      border:0;border-radius:999px;background:transparent;color:#64748b;
+      padding:10px;font-weight:1000;cursor:pointer;
+    }
+    .asset-tabs button.active{background:white;color:var(--navy);box-shadow:0 6px 14px rgba(15,34,56,.08)}
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    th{text-align:left;font-size:12px;color:#64748b;padding:0 9px;white-space:nowrap}
+    td{
+      background:#fffaf2;
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      padding:10px 9px;font-size:14px;
+    }
+    td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;font-weight:1000;color:var(--navy)}
+    td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+    td input,td select{padding:9px 10px;border-radius:11px}
+    .table-wrap{overflow:auto}
+    .matrix-table{min-width:860px}
+    .matrix-table td:first-child{width:150px}
+    .table-label{display:flex;align-items:center;gap:8px}
+    .asset-icon{
+      width:28px;height:28px;border-radius:10px;display:grid;place-items:center;
+      background:#fff1cf;color:#7a551e;font-style:normal;
+    }
+    .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .status-card{
+      border:1px solid var(--line);background:#fffaf2;border-radius:20px;padding:16px;
+    }
+    .status-card b{display:block;color:var(--navy);margin-bottom:5px}
+    .status-card span{font-size:13px;color:var(--muted);line-height:1.55}
+    .status-card strong{display:block;margin-top:10px;font-size:22px;color:var(--navy2)}
+    .family-tree{
+      background:linear-gradient(135deg,#f8fafc,#fffaf2);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:26px 16px;
+      overflow:auto;
+      min-height:310px;
+    }
+    .tree-center{text-align:center;min-width:760px}
+    .tree-level{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+    .node{
+      width:170px;background:white;border:2px solid var(--teal);
+      border-radius:18px;padding:14px;
+      box-shadow:0 8px 20px rgba(15,34,56,.07);
+      text-align:center;
+    }
+    .node.decedent{border-color:var(--navy);background:#f7fbff}
+    .node.spouse{border-color:var(--gold);background:#fff8e9}
+    .node b{display:block;color:var(--navy2);margin-bottom:4px}
+    .node small{display:block;color:var(--muted);font-weight:900;margin-bottom:9px}
+    .node .tag{display:flex;justify-content:space-between;gap:6px;background:#f1f5f9;border-radius:10px;padding:6px 7px;font-size:12px;margin:5px 0}
+    .connector{height:28px;border-left:2px solid #cbd5e1;margin:0 auto;width:0}
+    .horizontal{height:2px;background:#cbd5e1;margin:0 auto 0;width:62%}
+    .checklist{display:grid;gap:10px}
+    .check{
+      display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;
+      padding:12px;border:1px solid var(--line);border-radius:16px;background:#fffaf2;
+    }
+    .check i{font-style:normal;width:34px;height:34px;border-radius:13px;display:grid;place-items:center;background:#e9f8f5;color:var(--teal);font-weight:1000}
+    .check b{color:var(--navy);font-size:14px}
+    .check span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+    .badge{border-radius:999px;padding:6px 9px;font-size:12px;font-weight:1000}
+    .badge.ok{background:#dcfce7;color:#166534}
+    .badge.warn{background:#fef3c7;color:#92400e}
+    .badge.bad{background:#fee2e2;color:#991b1b}
+    .report-shell{
+      max-width:var(--a4w);
+      margin:0 auto 20px;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:30px;
+      position:relative;
+      overflow:hidden;
+    }
+    .report-shell:before{
+      content:"";position:absolute;right:-80px;top:-100px;width:240px;height:240px;border-radius:50%;
+      background:radial-gradient(circle,rgba(231,192,112,.22),transparent 70%);
+    }
+    .report-head{position:relative;z-index:1;border-bottom:2px solid #e5d8c5;padding-bottom:16px;margin-bottom:18px}
+    .report-head .kicker{font-size:11px}
+    .report-head h3{font-size:28px;margin:6px 0;color:var(--navy2)}
+    .report-head p{margin:0;color:var(--muted);line-height:1.6}
+    .report-section{position:relative;z-index:1;margin:18px 0}
+    .report-section h4{font-size:17px;color:var(--navy);margin:0 0 10px}
+    .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini-card{border:1px solid var(--line);background:white;border-radius:18px;padding:14px}
+    .mini-card label{font-size:12px;color:var(--muted);font-weight:900}
+    .mini-card strong{display:block;color:var(--navy2);font-size:20px;margin-top:5px}
+    .talkbox{
+      border-left:5px solid var(--gold);
+      background:#fff4d8;
+      border-radius:18px;
+      padding:15px 16px;
+      line-height:1.75;
+      color:#475569;
+    }
+    .modal{
+      display:none;position:fixed;inset:0;z-index:99;
+      background:rgba(15,23,42,.45);
+      align-items:center;justify-content:center;padding:18px;
+    }
+    .modal.active{display:flex}
+    .sheet{
+      width:min(680px,100%);
+      max-height:86vh;overflow:auto;
+      background:white;border-radius:28px;padding:24px;
+      box-shadow:0 28px 80px rgba(0,0,0,.28);
+    }
+    .sheet h3{margin:0 0 15px;color:var(--navy2)}
+    .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+    .bottom-mobile{display:none}
+    @media(max-width:1120px){
+      .layout{grid-template-columns:1fr}
+      aside{position:relative;height:auto}
+      .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+      .side-actions{grid-template-columns:repeat(3,1fr)}
+      .hero-grid,.grid{grid-template-columns:1fr}
+      .kpi-grid{grid-template-columns:repeat(2,1fr)}
+      .workflow{grid-template-columns:repeat(3,1fr)}
+      .grid-3,.status-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      body{padding-bottom:82px}
+      main{padding:16px}
+      aside{display:none}
+      .topbar{display:block}
+      .top-actions{justify-content:flex-start;margin-top:14px}
+      .hero{padding:20px}
+      .topbar h2{font-size:25px}
+      .hero h3{font-size:22px}
+      .form-grid,.report-grid{grid-template-columns:1fr}
+      .kpi-grid{grid-template-columns:1fr 1fr}
+      .workflow{display:none}
+      .asset-tabs{grid-template-columns:1fr;border-radius:20px}
+      .bottom-mobile{
+        position:fixed;left:0;right:0;bottom:0;z-index:80;
+        display:grid;grid-template-columns:repeat(5,1fr);
+        gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+        background:rgba(255,253,247,.94);backdrop-filter:blur(18px);
+        border-top:1px solid var(--line);
+      }
+      .bottom-mobile button{
+        min-height:56px;border:0;border-radius:16px;background:transparent;color:#64748b;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        font-size:11px;font-weight:1000;gap:3px;
+      }
+      .bottom-mobile button i{font-style:normal;font-size:17px}
+      .bottom-mobile button.active{background:#fff0ca;color:#7a551e}
+      .report-shell{padding:20px;border-radius:22px}
+      .report-head h3{font-size:23px}
+    }
+    @media(max-width:420px){
+      .kpi-grid{grid-template-columns:1fr}
+      .top-actions .btn{width:100%}
+    }
+    @media print{
+      @page{size:A4 portrait;margin:13mm}
+      body{background:white;padding:0}
+      aside,.topbar,.hero,.workflow,.kpi-grid,.bottom-mobile,.no-print{display:none!important}
+      .layout{display:block}
+      main{padding:0;max-width:none}
+      .panel{display:none!important}
+      #report{display:block!important}
+      .report-shell{box-shadow:none;border:0;border-radius:0;max-width:none;padding:0}
+      .report-shell:before{display:none}
+      .card{box-shadow:none;break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="logo">承</div>
+      <div>
+        <h1>雙軌制財富傳承<br>與稅務規劃系統</h1>
+        <span>V4 高端顧問成交版</span>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="advisor-line">
+        <div>
+          <b id="sideAdvisorName">黃威龍</b>
+          <p id="sideAdvisorTitle">國際家族傳承規劃師｜RFC / CFP / FChFP</p>
+        </div>
+        <button class="ghost-mini" onclick="openAdvisor()">修改</button>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <b>本案定位</b>
+      <p>先把稅務、法律、配偶權利、估值基準與家族溝通整理成同一張決策地圖。</p>
+    </div>
+
+    <div class="nav-title">SYSTEM FLOW</div>
+    <div class="nav">
+      <button class="active" data-tab="case"><i>01</i>案件建檔</button>
+      <button data-tab="tax"><i>02</i>稅務與配偶差額</button>
+      <button data-tab="matrix"><i>03</i>三軌資產矩陣</button>
+      <button data-tab="family"><i>04</i>關係與分配公平</button>
+      <button data-tab="agreement"><i>05</i>協議與風險檢核</button>
+      <button data-tab="report"><i>06</i>顧問報告</button>
+    </div>
+
+    <div class="side-actions no-print">
+      <button class="gold" onclick="saveLocal()">儲存瀏覽器</button>
+      <button onclick="loadLocal()">讀取瀏覽器</button>
+      <button onclick="exportJson()">匯出 JSON</button>
+      <label class="file-label">匯入 JSON<input type="file" accept=".json" onchange="importJson(event)"></label>
+      <button onclick="exportCSV()">匯出 Notion CSV</button>
+      <button onclick="window.print()">列印 A4</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <div class="kicker">PREMIUM ESTATE ADVISORY DASHBOARD</div>
+        <h2>家族傳承規劃顧問工作台</h2>
+        <p>將遺產稅申報、夫妻剩餘財產差額、三軌估值、特留分、實務分配與顧問報告整合成一套可展示、可試算、可輸出的專業系統。</p>
+      </div>
+      <div class="top-actions no-print">
+        <button class="btn secondary" onclick="saveLocal()">儲存</button>
+        <button class="btn secondary" onclick="loadLocal()">讀取</button>
+        <button class="btn" onclick="window.print()">列印報告</button>
+      </div>
+    </div>
+
+    <section class="hero no-print">
+      <div class="hero-grid">
+        <div>
+          <h3>從「算稅」升級到「促成家族共識」</h3>
+          <p>本系統採雙軌視角：國稅局申報視角與民法協議分配視角。顧問可先釐清稅務，再拆解配偶權利、估值基準與找補邏輯，最後形成可溝通、可簽署、可追蹤的提案。</p>
+          <div class="chips">
+            <span class="chip">稅務申報</span>
+            <span class="chip">配偶差額請求權</span>
+            <span class="chip">三軌估值</span>
+            <span class="chip">特留分</span>
+            <span class="chip">協議找補</span>
+            <span class="chip">A4報告</span>
+          </div>
+        </div>
+        <div class="case-score">
+          <div>
+            <div class="score-top">
+              <small>本案溝通優先指標</small>
+              <span class="risk-pill" id="riskLabel">待輸入資料</span>
+            </div>
+            <div class="score" id="riskScore">0%</div>
+            <small>分數越高，代表越需要先處理估值共識、配偶權利、找補條款與書面協議。</small>
+          </div>
+          <div class="progress"><i id="riskBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow no-print">
+      <div class="flow-step active" data-tab="case"><b>1. 建立案件</b><span>確認身故日期、配偶狀態與繼承順位</span></div>
+      <div class="flow-step" data-tab="tax"><b>2. 稅務試算</b><span>報稅現值、扣除額與配偶請求權</span></div>
+      <div class="flow-step" data-tab="matrix"><b>3. 估值矩陣</b><span>報稅、身故日、目前市值三軌比較</span></div>
+      <div class="flow-step" data-tab="family"><b>4. 分配公平</b><span>法定應繼分、特留分與關係圖</span></div>
+      <div class="flow-step" data-tab="report"><b>5. 產出報告</b><span>形成顧問溝通與下一步行動</span></div>
+    </section>
+
+    <section class="kpi-grid no-print">
+      <div class="kpi"><label>遺產總額｜報稅</label><strong id="kpiEstate">$0</strong><span>依申報現值</span></div>
+      <div class="kpi"><label>預估遺產稅</label><strong id="kpiTax">$0</strong><span>累進稅率試算</span></div>
+      <div class="kpi"><label>配偶差額請求權</label><strong id="kpiClaim">$0</strong><span>依身故日市值</span></div>
+      <div class="kpi"><label>可分配遺產池</label><strong id="kpiPool">$0</strong><span>依目前市值扣除</span></div>
+      <div class="kpi"><label>每位最低特留分</label><strong id="kpiReserve">$0</strong><span>依順位與人數</span></div>
+    </section>
+
+    <section id="case" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h3><em>01</em>案件基本資料</h3>
+          <div class="form-grid">
+            <div class="field"><label>案件名稱</label><input id="caseName" value="家族傳承規劃案"></div>
+            <div class="field"><label>客戶／家族代表</label><input id="clientName" value=""></div>
+            <div class="field"><label>被繼承人姓名</label><input id="decedentName" value="被繼承人"></div>
+            <div class="field"><label>身故日期</label><input type="date" id="deathDate"></div>
+          </div>
+          <div class="field"><label>案件背景摘要</label><textarea id="caseBackground" placeholder="例如：家族成員、主要資產、不動產狀態、目前爭議或共識程度。"></textarea></div>
+        </div>
+
+        <div class="card">
+          <h3><em>02</em>全域傳承條件</h3>
+          <p class="hint">此區會連動遺產稅扣除額、法定應繼分、特留分與家庭關係圖。</p>
+          <div class="field"><label>生存配偶狀態</label><select id="hasSpouse"><option value="yes">有生存配偶</option><option value="no">無生存配偶</option></select></div>
+          <div class="field"><label>法定繼承順位｜配偶以外</label><select id="inheritOrder"><option value="1">第一順位：子女／孫子女</option><option value="2">第二順位：父母</option><option value="3">第三順位：兄弟姊妹</option><option value="4">第四順位：祖父母</option></select></div>
+          <div class="form-grid">
+            <div class="field"><label>該順位繼承人人數｜不含配偶</label><input type="number" id="heirsCount" min="1" value="2"></div>
+            <div class="field"><label>繼承人扣除額合計</label><input readonly class="money" id="heirDeductionDisplay" value="$1,120,000"><small>第一順位＝人數 × 560,000；第二順位父母＝人數 × 1,380,000。</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><em>A</em>顧問溝通定位</h3>
+          <div class="field"><label>本案最重要目標</label><select id="mainGoal"><option>降低稅務風險</option><option>避免繼承爭議</option><option>促成公平分配</option><option>完成不動產找補</option><option>整合家族共識</option></select></div>
+          <div class="field"><label>目前共識程度</label><select id="consensusLevel"><option value="low">低：尚未形成共識</option><option value="medium" selected>中：願意討論但有歧見</option><option value="high">高：已有初步共識</option></select></div>
+        </div>
+        <div class="card">
+          <h3><em>B</em>資料完整度</h3>
+          <div class="field"><label>財產清冊狀態</label><select id="dataStatus"><option value="low">資料不足</option><option value="medium" selected>部分完整</option><option value="high">大致完整</option></select></div>
+          <div class="field"><label>是否有不動產</label><select id="hasRealEstate"><option value="yes" selected>有</option><option value="no">無</option></select></div>
+        </div>
+        <div class="card">
+          <h3><em>C</em>輸出版本</h3>
+          <div class="field"><label>顧問報告版本</label><select id="reportVersion"><option>一頁摘要版</option><option selected>五頁成交版</option><option>十頁完整版</option></select></div>
+          <button class="btn" style="width:100%" onclick="switchTab('tax')">下一步：開始稅務試算</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tax" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3><em>03</em>被繼承人資產｜報稅現值</h3>
+          <p class="hint">不動產欄位採房屋評定現值與土地公告現值，作為遺產稅申報視角。</p>
+          <div class="form-grid money-group">
+            <div class="field"><label>股票總額</label><input class="money" data-key="d_stock" value="0"></div>
+            <div class="field"><label>銀行存款</label><input class="money" data-key="d_bank" value="0"></div>
+            <div class="field"><label>保單現金價值</label><input class="money" data-key="d_insur" value="0"></div>
+            <div class="field"><label>房屋評定現值</label><input class="money" data-key="d_house" value="0"></div>
+            <div class="field"><label>土地公告現值</label><input class="money" data-key="d_land" value="0"></div>
+            <div class="field"><label>婚前／繼承受贈財產</label><input class="money" data-key="d_premarital" value="0"></div>
+            <div class="field"><label>未償債務</label><input class="money" data-key="d_debt" value="0"></div>
+          </div>
+        </div>
+
+        <div class="card spouse-only">
+          <h3><em>04</em>生存配偶資產｜報稅現值</h3>
+          <p class="hint">用於先行估算報稅視角的夫妻剩餘財產差額扣除。</p>
+          <div class="form-grid money-group">
+            <div class="field"><label>股票總額</label><input class="money" data-key="s_stock" value="0"></div>
+            <div class="field"><label>銀行存款</label><input class="money" data-key="s_bank" value="0"></div>
+            <div class="field"><label>保單現金價值</label><input class="money" data-key="s_insur" value="0"></div>
+            <div class="field"><label>房屋評定現值</label><input class="money" data-key="s_house" value="0"></div>
+            <div class="field"><label>土地公告現值</label><input class="money" data-key="s_land" value="0"></div>
+            <div class="field"><label>婚前／繼承受贈財產</label><input class="money" data-key="s_premarital" value="0"></div>
+            <div class="field"><label>未償債務</label><input class="money" data-key="s_debt" value="0"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3><em>05</em>遺產稅免稅額與扣除額</h3>
+          <div class="form-grid">
+            <div class="field"><label>免稅額</label><input class="money" id="taxExemption" value="13,330,000"></div>
+            <div class="field spouse-only-field"><label>配偶扣除額</label><input class="money" id="spouseDeduction" value="5,530,000"></div>
+            <div class="field"><label>繼承人扣除額合計</label><input readonly class="money" id="heirDeductionTax" value="$1,120,000"></div>
+            <div class="field"><label>喪葬費扣除額</label><input class="money" id="funeralDeduction" value="1,380,000"></div>
+          </div>
+          <div class="summary">
+            <div class="row"><b>被繼承人婚後剩餘財產</b><strong id="taxDecedentRemainder">$0</strong></div>
+            <div class="row spouse-only-row"><b>配偶婚後剩餘財產</b><strong id="taxSpouseRemainder">$0</strong></div>
+            <div class="row spouse-only-row"><b>報稅視角差額請求權扣除</b><strong class="goldtxt" id="taxClaimDeduction">$0</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,#17233a,#1e3a5f);color:white">
+          <h3 style="color:white"><em>稅</em>遺產稅結算</h3>
+          <div class="summary">
+            <div class="row" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)"><b style="color:#dbeafe">遺產總額</b><strong id="taxGross">$0</strong></div>
+            <div class="row" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)"><b style="color:#dbeafe">扣除額合計</b><strong id="taxDeductTotal">$0</strong></div>
+            <div class="row" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)"><b style="color:#dbeafe">課稅遺產淨額</b><strong id="taxableEstate">$0</strong></div>
+            <div class="row" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)"><b style="color:#dbeafe">適用級距</b><strong class="blue" id="taxRateText">0%</strong></div>
+            <div class="row" style="background:rgba(231,192,112,.16);border-color:rgba(231,192,112,.3)"><b style="color:#ffe3a0">預估應納遺產稅</b><strong class="red" id="taxFinal">$0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="panel">
+      <div class="card">
+        <h3><em>06</em>三軌資產矩陣</h3>
+        <p class="hint">報稅現值自動帶入；身故日市值用於夫妻差額請求權；目前市值用於實際分配、找補與協議。</p>
+        <div class="asset-tabs no-print">
+          <button class="active" data-view="all">全部資產</button>
+          <button data-view="death">身故日精算</button>
+          <button data-view="current">目前分配</button>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>資產項目</th>
+                <th>報稅現值</th>
+                <th>身故日市值</th>
+                <th>目前最新市值</th>
+                <th>分配備註</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3><em>07</em>身故日配偶差額請求權</h3>
+          <div class="summary">
+            <div class="row"><b>被繼承人身故日婚後剩餘財產</b><strong id="deathDecedentRemainder">$0</strong></div>
+            <div class="row spouse-only-row"><b>配偶身故日婚後剩餘財產</b><strong id="deathSpouseRemainder">$0</strong></div>
+            <div class="row spouse-only-row"><b>配偶可主張差額請求權</b><strong class="goldtxt" id="deathSpouseClaim">$0</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><em>08</em>目前可分配遺產池</h3>
+          <div class="summary">
+            <div class="row"><b>目前資產市值總額</b><strong id="currentAssetTotal">$0</strong></div>
+            <div class="row"><b>目前債務餘額</b><strong id="currentDebtTotal">$0</strong></div>
+            <div class="row spouse-only-row"><b>扣除配偶差額請求權</b><strong id="currentClaimDeduct">$0</strong></div>
+            <div class="row"><b>調整後可分配遺產池</b><strong class="green" id="currentPool">$0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="family" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3><em>09</em>法定應繼分與特留分</h3>
+          <div class="summary">
+            <div class="row spouse-only-row"><b>配偶法定應繼分｜含差額請求權</b><strong id="spouseLegal">$0</strong></div>
+            <div class="row spouse-only-row"><b>配偶最低特留分｜含差額請求權</b><strong id="spouseReserve">$0</strong></div>
+            <div class="row"><b>每位繼承人法定應繼分</b><strong id="heirLegal">$0</strong></div>
+            <div class="row"><b>每位繼承人最低特留分</b><strong id="heirReserve">$0</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><em>10</em>繼承人姓名設定</h3>
+          <div id="heirNameFields" class="form-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><em>11</em>家庭傳承關係金額圖</h3>
+        <div class="family-tree"><div class="tree-center" id="familyTree"></div></div>
+      </div>
+    </section>
+
+    <section id="agreement" class="panel">
+      <div class="card">
+        <h3><em>12</em>實務協議分配表</h3>
+        <p class="hint">可用於現場討論不動產歸屬、現金分配、找補金與剩餘未分配餘額。</p>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead><tr><th>分配對象</th><th>股票</th><th>存款</th><th>保單</th><th>房屋</th><th>土地</th><th>找補金</th><th>合計</th><th>與法定目標差額</th></tr></thead>
+            <tbody id="distributionBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3><em>13</em>分配結算</h3>
+          <div class="summary">
+            <div class="row"><b>可分配遺產池</b><strong id="distPool">$0</strong></div>
+            <div class="row"><b>已協議分配合計</b><strong id="distAllocated">$0</strong></div>
+            <div class="row"><b>尚未分配餘額</b><strong id="distRemain">$0</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><em>14</em>協議風險檢核</h3>
+          <div class="checklist">
+            <div class="check"><i>✓</i><div><b>估值基準</b><span>是否明確區分報稅現值、身故日市值、目前市值。</span></div><span class="badge warn" id="checkValue">待確認</span></div>
+            <div class="check"><i>✓</i><div><b>配偶權利</b><span>是否載明夫妻財產差額請求權計算與是否主張。</span></div><span class="badge warn" id="checkSpouse">待確認</span></div>
+            <div class="check"><i>✓</i><div><b>找補條款</b><span>是否載明付款期限、方式、違約與稅費分攤。</span></div><span class="badge bad" id="checkComp">需補強</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><em>15</em>協議條款草稿</h3>
+        <div class="field"><label>顧問備註與條款草稿</label><textarea id="agreementNotes">建議協議書明確載明：一、估值基準；二、各資產歸屬；三、找補金金額與給付期限；四、稅費與過戶費用分攤；五、各繼承人確認已理解法定應繼分與特留分權利。</textarea></div>
+      </div>
+    </section>
+
+    <section id="report" class="panel">
+      <div class="report-shell">
+        <div class="report-head">
+          <div class="kicker">FAMILY LEGACY PLANNING REPORT</div>
+          <h3 id="reportTitle">家族傳承規劃顧問報告</h3>
+          <p id="reportSub">本報告將稅務申報、配偶權利、資產估值與分配協議整理為顧問可與客戶討論的決策摘要。</p>
+        </div>
+
+        <div class="report-section">
+          <h4>一、本案關鍵數字</h4>
+          <div class="report-grid">
+            <div class="mini-card"><label>遺產總額｜報稅</label><strong id="repEstate">$0</strong></div>
+            <div class="mini-card"><label>預估遺產稅</label><strong id="repTax">$0</strong></div>
+            <div class="mini-card"><label>配偶差額請求權</label><strong id="repClaim">$0</strong></div>
+            <div class="mini-card"><label>調整後可分配遺產池</label><strong id="repPool">$0</strong></div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h4>二、顧問核心判讀</h4>
+          <div class="talkbox" id="advisorInterpretation">
+            本案應先確認估值基準，再討論配偶差額請求權與實際分配方案。若家族成員直接以不同價值口徑討論分配，容易造成認知落差與爭議。
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h4>三、分配權益摘要</h4>
+          <div class="report-grid">
+            <div class="mini-card"><label>每位繼承人法定應繼分</label><strong id="repHeirLegal">$0</strong></div>
+            <div class="mini-card"><label>每位繼承人最低特留分</label><strong id="repHeirReserve">$0</strong></div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h4>四、下一步行動建議</h4>
+          <div class="checklist">
+            <div class="check"><i>1</i><div><b>補齊財產清冊</b><span>確認銀行、股票、保單、不動產、債務與稅費資料。</span></div><span class="badge ok">優先</span></div>
+            <div class="check"><i>2</i><div><b>建立估值共識</b><span>將報稅現值、身故日市值、目前市值分開討論。</span></div><span class="badge ok">必要</span></div>
+            <div class="check"><i>3</i><div><b>完成協議文件</b><span>確認分配、找補、稅費、過戶與履約期限。</span></div><span class="badge warn">待辦</span></div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h4>五、顧問結語</h4>
+          <p style="line-height:1.8;color:#475569;margin:0">
+            財富傳承不是單純分配資產，而是透過清楚的數字、法律權利與溝通程序，讓家族成員在理解與尊重中完成承接。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-mobile no-print">
+  <button class="active" data-tab="case"><i>案</i>建檔</button>
+  <button data-tab="tax"><i>稅</i>稅務</button>
+  <button data-tab="matrix"><i>產</i>資產</button>
+  <button data-tab="family"><i>人</i>分配</button>
+  <button data-tab="report"><i>報</i>報告</button>
+</nav>
+
+<div class="modal" id="advisorModal">
+  <div class="sheet">
+    <h3>修改顧問資料</h3>
+    <div class="form-grid">
+      <div class="field"><label>顧問姓名</label><input id="advisorName" value="黃威龍"></div>
+      <div class="field"><label>專業職稱</label><input id="advisorTitle" value="國際家族傳承規劃師"></div>
+      <div class="field"><label>專業證照</label><input id="advisorCerts" value="RFC / CFP / FChFP"></div>
+      <div class="field"><label>聯絡方式</label><input id="advisorContact" value="0930-937-417"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeAdvisor()">取消</button>
+      <button class="btn" onclick="saveAdvisor()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = q => document.querySelector(q);
+  const $$ = q => [...document.querySelectorAll(q)];
+
+  const assetLabels = [
+    ["stock","股票","📈"],
+    ["bank","銀行存款","🏦"],
+    ["insur","保單價值","📄"],
+    ["house","房屋","🏠"],
+    ["land","土地","🗺️"],
+    ["premarital","婚前／繼承受贈財產","🎁"],
+    ["debt","個人債務","💳"]
+  ];
+  const compRates = {"1":0.5,"2":0.5,"3":1/3,"4":1/3};
+  const orderNames = {"1":"第一順位：子女／孫子女","2":"第二順位：父母","3":"第三順位：兄弟姊妹","4":"第四順位：祖父母"};
+  let state = { heirs:{}, dist:{} };
+
+  function clean(n){ return Number(String(n||"0").replace(/[^\d.-]/g,"")) || 0; }
+  function fmt(n){ return "$" + Math.round(Number(n||0)).toLocaleString("zh-TW"); }
+  function setText(id,v){ const el=$("#"+id); if(el) el.textContent=v; }
+  function setVal(id,v){ const el=$("#"+id); if(el) el.value=v; }
+  function getMoney(key){ const el=document.querySelector(`[data-key="${key}"]`); return clean(el?.value); }
+
+  function formatMoneyInputs(){
+    $$(".money").forEach(input=>{
+      input.addEventListener("input",()=>{
+        const pos = input.selectionStart;
+        let val = input.value.replace(/[^\d.-]/g,"");
+        if(val === "" || val === "-") { updateAll(); return; }
+        const negative = val.startsWith("-");
+        val = val.replace(/-/g,"");
+        input.value = (negative?"-":"") + Number(val||0).toLocaleString("en-US");
+        try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}
+        updateAll();
+      });
+      input.addEventListener("focus",()=>{ if(input.value==="0") input.value=""; });
+      input.addEventListener("blur",()=>{ if(input.value==="") input.value="0"; updateAll(); });
+    });
+  }
+
+  function buildMatrix(){
+    const body = $("#matrixBody");
+    body.innerHTML = "";
+    assetLabels.forEach(([key,label,icon])=>{
+      const isDeduct = key==="premarital" || key==="debt";
+      body.insertAdjacentHTML("beforeend",`
+        <tr data-asset-row="${key}">
+          <td><span class="table-label"><i class="asset-icon">${icon}</i>${label}</span></td>
+          <td><input readonly class="money" id="tax_${key}" value="$0"></td>
+          <td><input class="money" data-key="death_d_${key}" value="0" placeholder="被繼承人身故日"></td>
+          <td><input class="money" data-key="current_d_${key}" value="${isDeduct?0:0}" placeholder="目前最新"></td>
+          <td><input id="note_${key}" placeholder="備註"></td>
+        </tr>
+        <tr class="spouse-only-row" data-asset-row="spouse_${key}">
+          <td><span class="table-label"><i class="asset-icon">${icon}</i>配偶｜${label}</span></td>
+          <td><input readonly class="money" id="tax_s_${key}" value="$0"></td>
+          <td><input class="money" data-key="death_s_${key}" value="0" placeholder="配偶身故日"></td>
+          <td><input readonly value="不納入遺產池"></td>
+          <td><input id="note_s_${key}" placeholder="配偶財產備註"></td>
+        </tr>
+      `);
+    });
+    formatMoneyInputs();
+  }
+
+  function calcTaxAmount(taxable){
+    taxable = Math.max(0,taxable);
+    if(taxable === 0) return {tax:0,rate:"0% 免稅"};
+    if(taxable <= 50000000) return {tax:taxable*0.10,rate:"10%"};
+    if(taxable <= 100000000) return {tax:taxable*0.15 - 2500000,rate:"15%｜累進差額250萬"};
+    return {tax:taxable*0.20 - 7500000,rate:"20%｜累進差額750萬"};
+  }
+
+  function heirDeduction(){
+    const order = $("#inheritOrder").value;
+    const count = Math.max(1,clean($("#heirsCount").value));
+    if(order === "1") return count * 560000;
+    if(order === "2") return count * 1380000;
+    return 0;
+  }
+
+  function taxAssets(prefix){
+    return ["stock","bank","insur","house","land"].reduce((s,k)=>s+getMoney(`${prefix}_${k}`),0);
+  }
+  function deathAssets(prefix){
+    return ["stock","bank","insur","house","land"].reduce((s,k)=>s+getMoney(`death_${prefix}_${k}`),0);
+  }
+  function currentAssets(){
+    return ["stock","bank","insur","house","land"].reduce((s,k)=>s+getMoney(`current_d_${k}`),0);
+  }
+
+  function updateSpouseVisibility(){
+    const has = $("#hasSpouse").value === "yes";
+    $$(".spouse-only,.spouse-only-row,.spouse-only-field").forEach(el=>el.style.display = has ? "" : "none");
+  }
+
+  function renderHeirFields(){
+    const count = Math.max(1,clean($("#heirsCount").value));
+    const box=$("#heirNameFields");
+    box.innerHTML="";
+    if($("#hasSpouse").value==="yes"){
+      box.insertAdjacentHTML("beforeend",`<div class="field"><label>生存配偶姓名</label><input id="name_spouse" value="${state.heirs.spouse||"生存配偶"}"></div>`);
+    }
+    for(let i=1;i<=count;i++){
+      box.insertAdjacentHTML("beforeend",`<div class="field"><label>繼承人 ${i}</label><input id="name_heir_${i}" value="${state.heirs["heir_"+i]||("繼承人 "+i)}"></div>`);
+    }
+    box.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{
+      if(i.id==="name_spouse") state.heirs.spouse=i.value;
+      if(i.id.startsWith("name_heir_")) state.heirs["heir_"+i.id.split("_").pop()]=i.value;
+      renderFamilyTree();
+      renderDistribution();
+      updateReport();
+    }));
+  }
+
+  function calculate(){
+    const hasSpouse = $("#hasSpouse").value === "yes";
+    const count = Math.max(1,clean($("#heirsCount").value));
+    const order = $("#inheritOrder").value;
+
+    const dTaxAssets = taxAssets("d");
+    const sTaxAssets = hasSpouse ? taxAssets("s") : 0;
+    const dTaxRemainder = Math.max(0,dTaxAssets - getMoney("d_premarital") - getMoney("d_debt"));
+    const sTaxRemainder = hasSpouse ? Math.max(0,sTaxAssets - getMoney("s_premarital") - getMoney("s_debt")) : 0;
+    const taxClaim = hasSpouse ? Math.max(0,(dTaxRemainder - sTaxRemainder)/2) : 0;
+
+    const hDed = heirDeduction();
+    const spouseDed = hasSpouse ? clean($("#spouseDeduction").value) : 0;
+    const deductions = clean($("#taxExemption").value) + spouseDed + hDed + clean($("#funeralDeduction").value) + getMoney("d_debt") + taxClaim;
+    const taxable = Math.max(0,dTaxAssets - deductions);
+    const taxObj = calcTaxAmount(taxable);
+
+    const dDeathAssets = deathAssets("d");
+    const sDeathAssets = hasSpouse ? deathAssets("s") : 0;
+    const dDeathRemainder = Math.max(0,dDeathAssets - getMoney("death_d_premarital") - getMoney("death_d_debt"));
+    const sDeathRemainder = hasSpouse ? Math.max(0,sDeathAssets - getMoney("death_s_premarital") - getMoney("death_s_debt")) : 0;
+    const deathClaim = hasSpouse ? Math.max(0,(dDeathRemainder - sDeathRemainder)/2) : 0;
+
+    const currentAssetsTotal = currentAssets();
+    const currentDebt = getMoney("current_d_debt");
+    const baseCurrent = currentAssetsTotal || dTaxAssets;
+    const pool = Math.max(0,baseCurrent - currentDebt - deathClaim);
+
+    const totalPeople = count + (hasSpouse ? 1 : 0);
+    const legalEach = totalPeople ? pool/totalPeople : 0;
+    const reserveRate = compRates[order] || 0.5;
+    const reserveEach = legalEach * reserveRate;
+    const spouseLegal = hasSpouse ? legalEach + deathClaim : 0;
+    const spouseReserve = hasSpouse ? reserveEach + deathClaim : 0;
+
+    const risk = calcRisk({tax:taxObj.tax,deathClaim,pool,currentAssetsTotal,hasSpouse,count});
+    return {hasSpouse,count,order,hDed,dTaxAssets,sTaxAssets,dTaxRemainder,sTaxRemainder,taxClaim,deductions,taxable,taxObj,dDeathRemainder,sDeathRemainder,deathClaim,currentAssetsTotal,currentDebt,pool,legalEach,reserveEach,spouseLegal,spouseReserve,risk};
+  }
+
+  function calcRisk(o){
+    let r = 15;
+    if(o.hasSpouse && o.deathClaim>0) r += 22;
+    if(o.currentAssetsTotal===0) r += 15;
+    if(o.tax>0) r += 16;
+    if($("#hasRealEstate").value==="yes") r += 15;
+    if($("#consensusLevel").value==="low") r += 18;
+    if($("#consensusLevel").value==="medium") r += 9;
+    if($("#dataStatus").value==="low") r += 12;
+    if(o.count>=3) r += 8;
+    return Math.min(100,r);
+  }
+
+  function renderDistribution(calc){
+    calc = calc || calculate();
+    const body=$("#distributionBody");
+    body.innerHTML="";
+    let people=[];
+    if(calc.hasSpouse) people.push({id:"spouse",name:state.heirs.spouse||$("#name_spouse")?.value||"生存配偶",target:calc.spouseLegal});
+    for(let i=1;i<=calc.count;i++) people.push({id:"heir_"+i,name:state.heirs["heir_"+i]||$("#name_heir_"+i)?.value||("繼承人 "+i),target:calc.legalEach});
+    let allocated=0;
+    people.forEach(p=>{
+      const fields=["stock","bank","insur","house","land","comp"];
+      const vals = {};
+      fields.forEach(f=> vals[f]= clean(state.dist[p.id+"_"+f]||0));
+      const total = fields.reduce((s,f)=>s+vals[f],0);
+      allocated += total;
+      const diff = total - p.target;
+      body.insertAdjacentHTML("beforeend",`
+        <tr>
+          <td>${p.name}</td>
+          ${fields.map(f=>`<td><input class="money dist-input" data-dist="${p.id}_${f}" value="${vals[f]?Number(vals[f]).toLocaleString("en-US"):"0"}"></td>`).join("")}
+          <td><strong>${fmt(total)}</strong></td>
+          <td><strong class="${diff<0?'red':'green'}">${fmt(diff)}</strong></td>
+        </tr>
+      `);
+    });
+    body.querySelectorAll("[data-dist]").forEach(i=>{
+      i.addEventListener("input",()=>{
+        state.dist[i.dataset.dist]=clean(i.value);
+        updateAll(false);
+      });
+      i.addEventListener("blur",()=>{ if(i.value==="") i.value="0";});
+    });
+    setText("distPool",fmt(calc.pool));
+    setText("distAllocated",fmt(allocated));
+    setText("distRemain",fmt(calc.pool - allocated));
+    formatMoneyInputs();
+  }
+
+  function renderFamilyTree(calc){
+    calc = calc || calculate();
+    const count = calc.count;
+    let heirsHtml="";
+    for(let i=1;i<=count;i++){
+      const name = state.heirs["heir_"+i] || $("#name_heir_"+i)?.value || ("繼承人 "+i);
+      heirsHtml += `<div class="node"><small>${orderNames[calc.order]}</small><b>${name}</b><div class="tag"><span>法定</span><strong>${fmt(calc.legalEach)}</strong></div><div class="tag"><span>特留</span><strong>${fmt(calc.reserveEach)}</strong></div></div>`;
+    }
+    const spouseHtml = calc.hasSpouse ? `<div class="node spouse"><small>生存配偶</small><b>${state.heirs.spouse || $("#name_spouse")?.value || "生存配偶"}</b><div class="tag"><span>法定+請求</span><strong>${fmt(calc.spouseLegal)}</strong></div><div class="tag"><span>特留+請求</span><strong>${fmt(calc.spouseReserve)}</strong></div></div>` : "";
+    $("#familyTree").innerHTML = `
+      <div class="tree-level"><div class="node decedent"><small>被繼承人</small><b>${$("#decedentName").value||"被繼承人"}</b><div class="tag"><span>遺產池</span><strong>${fmt(calc.pool)}</strong></div><div class="tag"><span>稅額</span><strong>${fmt(calc.taxObj.tax)}</strong></div></div></div>
+      <div class="connector"></div>
+      <div class="tree-level">${spouseHtml}</div>
+      <div class="connector"></div>
+      <div class="horizontal"></div>
+      <div class="tree-level">${heirsHtml}</div>
+    `;
+  }
+
+  function updateReport(calc){
+    calc = calc || calculate();
+    const title = ($("#caseName").value || "家族傳承規劃案") + "｜顧問報告";
+    setText("reportTitle", title);
+    setText("reportSub", `客戶／家族代表：${$("#clientName").value||"尚未設定"}｜身故日期：${$("#deathDate").value||"尚未設定"}｜${orderNames[calc.order]}`);
+    setText("repEstate",fmt(calc.dTaxAssets));
+    setText("repTax",fmt(calc.taxObj.tax));
+    setText("repClaim",fmt(calc.deathClaim));
+    setText("repPool",fmt(calc.pool));
+    setText("repHeirLegal",fmt(calc.legalEach));
+    setText("repHeirReserve",fmt(calc.reserveEach));
+
+    let msg = "本案應先確認估值基準，再討論配偶差額請求權與實際分配方案。";
+    if(calc.hasSpouse && calc.deathClaim>0) msg += ` 目前依身故日市值試算，配偶差額請求權約為 ${fmt(calc.deathClaim)}，建議在協議書中明確載明是否主張與如何扣除。`;
+    if(calc.taxObj.tax>0) msg += ` 預估遺產稅約為 ${fmt(calc.taxObj.tax)}，需同步規劃稅源與繳納安排。`;
+    if($("#hasRealEstate").value==="yes") msg += " 因本案涉及不動產，尤其要確認估值基準、取得人、找補金與過戶稅費分攤。";
+    $("#advisorInterpretation").textContent = msg;
+  }
+
+  function updateKpis(calc){
+    setText("kpiEstate",fmt(calc.dTaxAssets));
+    setText("kpiTax",fmt(calc.taxObj.tax));
+    setText("kpiClaim",fmt(calc.deathClaim));
+    setText("kpiPool",fmt(calc.pool));
+    setText("kpiReserve",fmt(calc.reserveEach));
+    setText("riskScore",`${Math.round(calc.risk)}%`);
+    $("#riskBar").style.width = calc.risk + "%";
+    $("#riskLabel").textContent = calc.risk >=70 ? "高優先溝通" : calc.risk>=45 ? "中度關注" : "低度風險";
+  }
+
+  function updateAll(rebuildDist=true){
+    updateSpouseVisibility();
+    const hDed = heirDeduction();
+    setVal("heirDeductionDisplay",fmt(hDed));
+    setVal("heirDeductionTax",fmt(hDed));
+    if($("#hasSpouse").value==="no") setVal("spouseDeduction","0");
+    else if(clean($("#spouseDeduction").value)===0) setVal("spouseDeduction","5,530,000");
+
+    assetLabels.forEach(([key])=>{
+      setVal("tax_"+key,fmt(getMoney("d_"+key)));
+      setVal("tax_s_"+key,fmt(getMoney("s_"+key)));
+    });
+
+    const c=calculate();
+    setText("taxDecedentRemainder",fmt(c.dTaxRemainder));
+    setText("taxSpouseRemainder",fmt(c.sTaxRemainder));
+    setText("taxClaimDeduction",fmt(c.taxClaim));
+    setText("taxGross",fmt(c.dTaxAssets));
+    setText("taxDeductTotal",fmt(c.deductions));
+    setText("taxableEstate",fmt(c.taxable));
+    setText("taxRateText",c.taxObj.rate);
+    setText("taxFinal",fmt(c.taxObj.tax));
+    setText("deathDecedentRemainder",fmt(c.dDeathRemainder));
+    setText("deathSpouseRemainder",fmt(c.sDeathRemainder));
+    setText("deathSpouseClaim",fmt(c.deathClaim));
+    setText("currentAssetTotal",fmt(c.currentAssetsTotal));
+    setText("currentDebtTotal",fmt(c.currentDebt));
+    setText("currentClaimDeduct",fmt(c.deathClaim));
+    setText("currentPool",fmt(c.pool));
+    setText("spouseLegal",fmt(c.spouseLegal));
+    setText("spouseReserve",fmt(c.spouseReserve));
+    setText("heirLegal",fmt(c.legalEach));
+    setText("heirReserve",fmt(c.reserveEach));
+
+    updateKpis(c);
+    renderFamilyTree(c);
+    if(rebuildDist) renderDistribution(c);
+    updateReport(c);
+
+    $("#checkValue").className = "badge " + (c.currentAssetsTotal>0 ? "ok":"warn");
+    $("#checkValue").textContent = c.currentAssetsTotal>0 ? "已建立":"待估值";
+    $("#checkSpouse").className = "badge " + (!c.hasSpouse || c.deathClaim>=0 ? "ok":"warn");
+    $("#checkSpouse").textContent = c.hasSpouse ? "已試算":"不適用";
+  }
+
+  function switchTab(tab){
+    $$(".panel").forEach(p=>p.classList.toggle("active",p.id===tab));
+    $$(".nav button,.bottom-mobile button,.flow-step").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+    if(tab==="family") { renderHeirFields(); renderFamilyTree(); }
+    if(tab==="agreement") { renderDistribution(); }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function getAllData(){
+    const inputs={};
+    $$("input,select,textarea").forEach(el=>{ if(el.id) inputs[el.id]=el.value; });
+    $$("[data-key]").forEach(el=>{ inputs["data:"+el.dataset.key]=el.value; });
+    return {inputs,state,advisor:{
+      name:$("#advisorName").value,title:$("#advisorTitle").value,certs:$("#advisorCerts").value,contact:$("#advisorContact").value
+    }};
+  }
+  function applyData(data){
+    if(!data) return;
+    Object.entries(data.inputs||{}).forEach(([k,v])=>{
+      if(k.startsWith("data:")){
+        const el=document.querySelector(`[data-key="${k.slice(5)}"]`);
+        if(el) el.value=v;
+      }else{
+        const el=$("#"+k); if(el) el.value=v;
+      }
+    });
+    state = data.state || state;
+    if(data.advisor){
+      $("#advisorName").value=data.advisor.name||"黃威龍";
+      $("#advisorTitle").value=data.advisor.title||"國際家族傳承規劃師";
+      $("#advisorCerts").value=data.advisor.certs||"RFC / CFP / FChFP";
+      $("#advisorContact").value=data.advisor.contact||"0930-937-417";
+      saveAdvisor(false);
+    }
+    renderHeirFields();
+    updateAll();
+  }
+  function saveLocal(){ localStorage.setItem("legacyV4Case",JSON.stringify(getAllData())); alert("已儲存到此瀏覽器。"); }
+  function loadLocal(){ const raw=localStorage.getItem("legacyV4Case"); if(!raw){alert("目前沒有儲存資料。"); return;} applyData(JSON.parse(raw)); alert("已讀取資料。"); }
+  function exportJson(){
+    const blob = new Blob([JSON.stringify(getAllData(),null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=($("#caseName").value||"傳承規劃案")+"_V4.json"; a.click();
+  }
+  function importJson(e){
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=()=>{ try{ applyData(JSON.parse(reader.result)); alert("JSON 已匯入。"); }catch(err){ alert("檔案格式錯誤。"); } };
+    reader.readAsText(file);
+  }
+  function exportCSV(){
+    const c=calculate();
+    const headers=["案件名稱","客戶代表","身故日期","配偶狀態","繼承順位","遺產總額","預估遺產稅","配偶差額請求權","可分配遺產池","每位法定應繼分","每位最低特留分","顧問"];
+    const row=[$("#caseName").value,$("#clientName").value,$("#deathDate").value,$("#hasSpouse").value==="yes"?"有配偶":"無配偶",orderNames[c.order],fmt(c.dTaxAssets),fmt(c.taxObj.tax),fmt(c.deathClaim),fmt(c.pool),fmt(c.legalEach),fmt(c.reserveEach),$("#advisorName").value].map(x=>`"${String(x||"").replace(/"/g,'""')}"`);
+    const csv="\uFEFF"+headers.join(",")+"\n"+row.join(",");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=($("#caseName").value||"傳承規劃案")+"_Notion.csv"; a.click();
+  }
+
+  function openAdvisor(){ $("#advisorModal").classList.add("active"); }
+  function closeAdvisor(){ $("#advisorModal").classList.remove("active"); }
+  function saveAdvisor(close=true){
+    const n=$("#advisorName").value||"黃威龍";
+    const t=$("#advisorTitle").value||"國際家族傳承規劃師";
+    const c=$("#advisorCerts").value||"RFC / CFP / FChFP";
+    setText("sideAdvisorName",n);
+    setText("sideAdvisorTitle",`${t}｜${c}`);
+    if(close) closeAdvisor();
+    updateReport();
+  }
+
+  function init(){
+    buildMatrix();
+    formatMoneyInputs();
+    renderHeirFields();
+    $$("input,select,textarea").forEach(el=>el.addEventListener("input",()=>{
+      if(["heirsCount","hasSpouse","inheritOrder"].includes(el.id)) renderHeirFields();
+      updateAll();
+    }));
+    $$("select").forEach(el=>el.addEventListener("change",()=>{
+      if(["heirsCount","hasSpouse","inheritOrder"].includes(el.id)) renderHeirFields();
+      updateAll();
+    }));
+    $$(".nav button,.bottom-mobile button,.flow-step").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+    $$(".asset-tabs button").forEach(b=>b.addEventListener("click",()=>{
+      $$(".asset-tabs button").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+    }));
+    saveAdvisor(false);
+    updateAll();
+  }
+  init();
+</script>
+</body>
+</html>
